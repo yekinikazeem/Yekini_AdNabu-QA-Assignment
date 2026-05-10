@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdNabu QA Automation Assignment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 20px;
+        }
+        code {
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .code-block {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+            margin: 10px 0;
+        }
+        ul, ol {
+            margin-left: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        .highlight {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .project-structure {
+            font-family: 'Courier New', monospace;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>AdNabu QA Automation Assignment</h1>
+
+    <p><strong>A Selenium-based test automation framework for AdNabu application using the Page Object Model (POM) design pattern.</strong></p>
+
+    <h2>Project Overview</h2>
+
+    <p>This QA automation project implements automated tests for the AdNabu platform, focusing on e-commerce functionalities such as search and add-to-cart operations. The project follows industry best practices with a modular, maintainable test structure.</p>
+
+    <h2>Project Structure</h2>
+
+    <div class="project-structure">AdNabu-QA-Assignment/
+├── pages/                    # Page Object Model classes
+│   ├── __init__.py
+│   └── home_page.py         # Home page object with locators and methods
+├── tests/                    # Test cases
+│   └── test_search_add_to_cart.py   # Search and add to cart test scenarios
+├── utils/                    # Utility functions
+│   ├── __init__.py
+│   └── driver_setup.py      # WebDriver configuration and setup
+├── pytest.ini               # Pytest configuration
+├── requirements.txt         # Project dependencies
+└── README.md               # This file</div>
+
+    <h2>Prerequisites</h2>
+
+    <ul>
+        <li>Python 3.7 or higher</li>
+        <li>pip package manager</li>
+        <li>Chrome browser (for chromedriver)</li>
+    </ul>
+
+    <h2>Installation</h2>
+
+    <ol>
+        <li><strong>Clone the repository:</strong>
+            <div class="code-block">git clone https://github.com/yekinikazeem/Yekini_AdNabu-QA-Assignment.git<br>cd Yekini_AdNabu-QA-Assignment</div>
+        </li>
+        <li><strong>Create a virtual environment:</strong>
+            <div class="code-block">python3 -m venv venv<br>source venv/bin/activate  # On Windows: venv\Scripts\activate</div>
+        </li>
+        <li><strong>Install dependencies:</strong>
+            <div class="code-block">pip install -r requirements.txt</div>
+        </li>
+    </ol>
+
+    <h2>Running Tests</h2>
+
+    <h3>Run all tests:</h3>
+    <div class="code-block">pytest</div>
+
+    <h3>Run with verbose output:</h3>
+    <div class="code-block">pytest -v</div>
+
+    <h3>Run specific test file:</h3>
+    <div class="code-block">pytest tests/test_search_add_to_cart.py -v</div>
+
+    <h3>Run with detailed output and stop on first failure:</h3>
+    <div class="code-block">pytest -v -x</div>
+
+    <h3>Generate HTML report:</h3>
+    <div class="code-block">pytest --html=report.html</div>
+
+    <h2>Project Components</h2>
+
+    <h3>Pages (Page Object Model)</h3>
+    <ul>
+        <li><strong>home_page.py</strong>: Contains locators and methods for home page interactions</li>
+    </ul>
+
+    <h3>Tests</h3>
+    <ul>
+        <li><strong>test_search_add_to_cart.py</strong>: Test cases for product search and add to cart functionality</li>
+    </ul>
+
+    <h3>Utils</h3>
+    <ul>
+        <li><strong>driver_setup.py</strong>: WebDriver initialization, configuration, and teardown</li>
+    </ul>
+
+    <h2>Configuration</h2>
+
+    <p>The <code>pytest.ini</code> file contains pytest configuration settings. Modify as needed for your environment.</p>
+
+    <h2>Dependencies</h2>
+
+    <p>See <code>requirements.txt</code> for all project dependencies. Main packages include:</p>
+    <ul>
+        <li>Selenium WebDriver</li>
+        <li>Pytest</li>
+        <li>Python-dotenv (for environment variables)</li>
+    </ul>
+
+    <h2>Best Practices</h2>
+
+    <ul>
+        <li><strong>Page Object Model</strong>: Each page is represented as a separate class</li>
+        <li><strong>Explicit Waits</strong>: Used for reliable element interactions</li>
+        <li><strong>Modular Design</strong>: Utilities and page objects are reusable</li>
+        <li><strong>Test Organization</strong>: Tests are organized by functionality</li>
+    </ul>
+
+    <h2>Contributing</h2>
+
+    <ol>
+        <li>Create a new branch for your feature/fix</li>
+        <li>Make your changes following the existing code style</li>
+        <li>Run tests to ensure all tests pass</li>
+        <li>Submit a pull request with a clear description</li>
+    </ol>
+
+    <h2>Troubleshooting</h2>
+
+    <h3>WebDriver Issues</h3>
+    <ul>
+        <li>Ensure Chrome browser is installed and chromedriver is in PATH</li>
+        <li>Update chromedriver to match your Chrome version</li>
+    </ul>
+
+    <h3>Import Errors</h3>
+    <ul>
+        <li>Verify virtual environment is activated</li>
+        <li>Reinstall dependencies: <code>pip install -r requirements.txt</code></li>
+    </ul>
+
+    <h2>Author</h2>
+
+    <p>Yekini Kazeem</p>
+
+    <h2>License</h2>
+
+    <p>This project is provided as-is for educational and testing purposes.</p>
+
+</body>
+</html>

@@ -135,89 +135,29 @@ python_functions = test_*
 addopts = -v --tb=short
 ```
 
-### Environment Variables
-Create a `.env` file for sensitive data:
-```
-BASE_URL=https://your-test-site.com
-USERNAME=test_user
-PASSWORD=test_pass
-```
-
 ## 🐛 Troubleshooting
 
-### Common Issues
+Troubleshooting
 
-**1. WebDriver Issues:**
-```bash
-# Check Chrome version
-google-chrome --version
+1. Ensure Chrome browser is installed
+2. Ensure dependencies are installed:
+   pip install -r requirements.txt
+3. Ensure virtual environment is activated
 
-# Manual WebDriver download (if auto-download fails)
-# Download from: https://chromedriver.chromium.org/downloads
-```
-
-**2. Import Errors:**
-```bash
-# Ensure virtual environment is activated
-source venv/bin/activate
-
-# Reinstall dependencies
-pip install -r requirements.txt
-```
-
-**3. Test Failures:**
-```bash
-# Run with detailed error output
-pytest -v -s
-
-# Run single failing test
-pytest tests/test_file.py::test_function -v -s
-```
-
-**4. Browser Issues:**
-- Ensure Chrome browser is installed and updated
-- Check internet connection for test site access
-- Verify no firewall blocking browser automation
-
-### Debug Mode
-```bash
-# Run tests with browser visible (no headless mode)
-# Modify driver_setup.py to set headless=False
-
-# Add pauses between actions
-# Use time.sleep(2) in test steps for debugging
-```
-
-## 📊 Test Results
-
-After running tests, you'll see output like:
-```
-============================= test session starts ==============================
-platform darwin -- Python 3.9.7, pytest-7.1.2, pluggy-1.0.0
-rootdir: /path/to/project
-collected 3 items
-
-tests/test_search_add_to_cart.py::TestSearchAddToCart::test_search_product PASSED
-tests/test_search_add_to_cart.py::TestSearchAddToCart::test_add_to_cart PASSED
-tests/test_search_add_to_cart.py::TestSearchAddToCart::test_cart_verification PASSED
-
-============================== 3 passed in 15.67s =============================
-```
-
-## 🛠️ Development
-
-### Adding New Tests
-1. Create test file in `tests/` directory
-2. Follow naming convention: `test_*.py`
-3. Use Page Object Model from `pages/` directory
-4. Import utilities from `utils/` directory
-
-### Modifying Page Objects
+Modifying Page Objects
 - Update locators in `pages/home_page.py`
 - Add new methods for page interactions
 - Maintain separation of concerns
 
-## 📈 Best Practices
+Test Result
+
+============================= test session starts =============================
+
+tests/test_search_add_to_cart.py::test_search_and_add_to_cart PASSED
+
+============================== 1 passed ==============================
+
+Best Practices
 
 - ✅ Use explicit waits over sleep()
 - ✅ Follow Page Object Model pattern
@@ -225,30 +165,6 @@ tests/test_search_add_to_cart.py::TestSearchAddToCart::test_cart_verification PA
 - ✅ Keep tests independent
 - ✅ Use fixtures for setup/teardown
 - ✅ Parameterize tests when possible
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create feature branch: `git checkout -b feature/new-test`
-3. Make changes and test thoroughly
-4. Commit changes: `git commit -m "Add new test case"`
-5. Push to branch: `git push origin feature/new-test`
-6. Create Pull Request
-
-## 📞 Support
-
-For issues or questions:
-1. Check this README first
-2. Review test output for error messages
-3. Check browser and WebDriver compatibility
-4. Verify all prerequisites are met
-
-## 📝 Notes
-
-- Tests are designed to run on the AdNabu platform
-- Ensure test environment is accessible before running
-- Some tests may require valid user credentials
-- Browser automation may be affected by anti-bot measures
 
 ---
 
